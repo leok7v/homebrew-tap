@@ -3,8 +3,8 @@
 # .github/workflows/cask.yml; do not edit them by hand.
 
 cask "chatokf" do
-  version "26.11.03"
-  sha256 "5a575c0b98e109f99bed9967d0b8df39f3d364a8a37ad5b7bebb93192dc50108"
+  version "26.12.08"
+  sha256 "31535faefefc2d79871f52091801e3f34e837de416f440581a44816f38ab9752"
 
   url "https://github.com/leok7v/ChatOKF/releases/download/v#{version}/ChatOKF.dmg"
   name "ChatOKF"
