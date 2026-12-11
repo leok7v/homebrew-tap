@@ -8,6 +8,10 @@
 #     git tag kataphasis-v261024.0753 && git push origin kataphasis-v261024.0753
 #     git tag caffeinate-v261118.0830 && git push origin caffeinate-v261118.0830
 #     git tag codexese-v261121.2124 && git push origin codexese-v261121.2124
+#     git tag code-buddy-v261211.0100 && git push origin code-buddy-v261211.0100
+#
+# code-buddy is a formula, not a cask: its file is Formula/code-buddy.rb,
+# and the tag in its url is rewritten with the version.
 #
 # A tag needs no token from the app's repository: the workflow runs here,
 # reads a public release through the API, and commits with the token
@@ -20,14 +24,14 @@ name: cask
 
 on:
   push:
-    tags: ['md-too-v*', 'chatokf-v*', 'kataphasis-v*', 'caffeinate-v*', 'codexese-v*']
+    tags: ['md-too-v*', 'chatokf-v*', 'kataphasis-v*', 'caffeinate-v*', 'codexese-v*', 'code-buddy-v*']
   workflow_dispatch:
     inputs:
       cask:
         description: which cask to point at its app's latest release
         required: true
         type: choice
-        options: [md-too, chatokf, kataphasis, caffeinate, codexese]
+        options: [md-too, chatokf, kataphasis, caffeinate, codexese, code-buddy]
 
 permissions:
   contents: write
@@ -64,6 +68,8 @@ jobs:
             kataphasis) repo=leok7v/kataphasis; asset=Kataphasis.dmg ;;
             caffeinate) repo=leok7v/Caffeinate; asset=Caffeinate.dmg ;;
             codexese) repo=leok7v/Codexese; asset=Codexese.dmg ;;
+            code-buddy) repo=leok7v/code-buddy; asset=code-buddy.tar.gz
+                        file=Formula/code-buddy.rb ;;
             *) echo "FAIL: no cask named $cask"; exit 1 ;;
           esac
 
@@ -90,9 +96,13 @@ jobs:
           esac
           echo "$cask $tag, digest $sha"
 
-          file="Casks/$cask.rb"
+          file="${file:-Casks/$cask.rb}"
           sed -i "s/^  version \".*\"$/  version \"$version\"/" "$file"
           sed -i "s/^  sha256 \".*\"$/  sha256 \"$sha\"/" "$file"
+          case "$file" in
+            Formula/*)
+              sed -i "s#/download/v[^/]*/#/download/v$version/#" "$file" ;;
+          esac
           ruby -c "$file"
 
           if git diff --quiet "$file"; then
