@@ -6,9 +6,9 @@
 class CodeBuddy < Formula
   desc "Working discipline for a coding agent, installed into a repo"
   homepage "https://github.com/leok7v/code-buddy"
-  url "https://github.com/leok7v/code-buddy/releases/download/v261226.1307/code-buddy.tar.gz"
-  version "261226.1307"
-  sha256 "13b16f3fe1d0c171b9264b61ca52d2c2f0aef8b62da44a96c1861797d709685b"
+  url "https://github.com/leok7v/code-buddy/releases/download/v261226.1309/code-buddy.tar.gz"
+  version "261226.1309"
+  sha256 "c6371efa04fcdfcf9affaea0ecb76cc05ba33821fda01ff16a9d5cd2a7bc22df"
   license "MIT"
 
   livecheck do
